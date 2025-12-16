@@ -13,22 +13,3 @@ output "vm_private_ip" {
   value       = azurerm_network_interface.main.private_ip_address
 }
 
-output "application_url" {
-  description = "URL to access the Node.js application"
-  value       = "http://${azurerm_public_ip.main.ip_address}"
-}
-
-output "database_url" {
-  description = "MySQL database connection info"
-  value = {
-    host     = "localhost"
-    port     = 3306
-    user     = "nodeuser"
-    database = "nodeapp"
-  }
-}
-
-output "resource_group_name" {
-  description = "Name of the resource group"
-  value       = azurerm_resource_group.main.name
-}
